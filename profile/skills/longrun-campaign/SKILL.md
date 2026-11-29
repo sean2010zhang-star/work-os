@@ -285,5 +285,6 @@ campaign/<id>/STATUS.md     # 人读态: 滚动10条摘要+当前+下一步
 - 开发 agent 自审图快：独立性最低成本形态=不同上下文 leaf agent。
 - Contract 冻结后口头打补丁 → 一切修订走 CONTRACT.md 版本化。
 - 教训回灌只加文字规则不加脚本、只加不删 → skill 膨胀到无人读，等于没有。
+- **执行体寄生在长命交互会话**（incident 2026-11-29, anonymized）：a campaign whose Sprint execution lived inside a 24-day interactive session (14k messages, multiple context compactions — tool-call malformation already visible before death). The session died silently (`end_reason=NULL`, no crash log); the campaign stalled 7 hours with zero alerts and 8 uncommitted WIP files. Hard defenses: **① execution carrier = cron driver (wake → read trio → heartbeat → one cursor step → exit) or a background terminal — never an interactive session older than a day**; ② STATUS.md + heartbeats/ as mandatory as CONTRACT/mission.json — missing files block Sprint start; ③ heartbeat_check on an INDEPENDENT watchdog cron (a dead driver cannot raise its own alarm); stale cursor ⇒ alert the human.
 - **两版漂移**：改了本机版协议逻辑没同步开源版 → 两路径各做同样 patch 并复跑隐私扫描。
 - **评测出题偏置**：从被测文档"对称取并集"倒推题目会让融合版虚高（V3.0 实测 97.5→66）。考题必须来自文档外的真实事故，判据中立预写。
